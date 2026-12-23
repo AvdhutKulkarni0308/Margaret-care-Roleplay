@@ -1,0 +1,16 @@
+{
+  "name": "margaret",
+  "version": "1.0.0",
+  "description": "Voice role-play prototype for care students practicing respectful communication with Margaret.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/state.test.js",
+    "eval": "node tests/eval.js"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

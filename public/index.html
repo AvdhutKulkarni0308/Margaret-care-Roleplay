@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Margaret — Care Communication Practice</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Margaret</h1>
+        <p class="subtitle">Voice role-play practice for care students</p>
+      </header>
+
+      <div class="notice" role="note">
+        Practice only. Do not use real names or details about real residents.
+        Your voice is sent to Google's AI service.
+      </div>
+
+      <section class="controls-bar">
+        <button id="startBtn" class="btn btn-primary" type="button">
+          Start session
+        </button>
+        <span id="statusPill" class="status-pill" data-state="idle">
+          Ready to start
+        </span>
+      </section>
+
+      <section class="talk-area">
+        <button
+          id="talkBtn"
+          class="btn btn-talk"
+          type="button"
+          disabled
+          aria-label="Hold to talk"
+        >
+          Hold to talk (or hold Space)
+        </button>
+        <p id="timerHint" class="hint-text">Up to 30 seconds per turn.</p>
+      </section>
+
+      <div id="alertBox" class="alert hidden" role="status"></div>
+
+      <section class="transcript-panel" aria-label="Conversation transcript">
+        <h2>Transcript</h2>
+        <div id="transcriptList" class="transcript-list">
+          <p class="empty-state">Click "Start session" to meet Margaret.</p>
+        </div>
+      </section>
+
+      <section class="session-actions">
+        <button id="breakBtn" class="btn btn-danger" type="button" disabled>
+          Stop, I need a break
+        </button>
+        <button id="endBtn" class="btn btn-secondary" type="button" disabled>
+          End and get feedback
+        </button>
+      </section>
+
+      <section id="feedbackPanel" class="feedback-panel hidden">
+        <h2>Session Feedback</h2>
+        <div id="feedbackBody" class="feedback-body"></div>
+      </section>
+
+      <section class="trainer-panel" aria-label="Live session state">
+        <div id="trainerDetails" class="trainer-details">
+          <div><strong>Trust:</strong> <span id="trainerTrust">40</span>/100</div>
+          <div><strong>Mood:</strong> <span id="trainerMood">guarded</span></div>
+          <div><strong>Consent:</strong> <span id="trainerConsent">refused</span></div>
+          <div>
+            <strong>Last turn:</strong>
+            <span id="trainerLast">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
